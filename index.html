@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A modern, glassmorphic calculator with history, keyboard support, and dark/light mode." />
+  <title>Calcify — Modern Calculator</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== Animated Background ===================== -->
+  <div class="bg-layer" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- ===================== App Root ===================== -->
+  <main class="app-wrapper">
+
+    <!-- ---- Windows-style Header ---- -->
+    <header class="win-header">
+      <div class="header-left">
+        <button class="menu-btn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+        <h1 class="header-title">Standard</h1>
+        <button class="icon-btn-small" title="Keep on top">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 18H6V4h12v16zM9 13.5L12 11l3 2.5V17H9v-3.5z"/></svg>
+        </button>
+      </div>
+      <div class="header-right">
+        <button id="btn-theme-toggle" class="icon-btn-small" title="Toggle Theme">
+          <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button id="btn-history-toggle" class="icon-btn-small" title="History">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6a7 7 0 1 1 7 7 7.07 7.07 0 0 1-6-3.38L5.46 17.1A8.5 8.5 0 1 0 13 3zm-1 5v5l4.28 2.53.85-1.07-3.63-2.16V8z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================== Main Content Row ===================== -->
+    <div class="content-row">
+
+      <!-- ---- History Panel ---- -->
+      <aside id="history-panel" class="history-panel" aria-label="Calculation history">
+        <div class="history-header">
+          <h2>History</h2>
+          <button id="btn-clear-history" class="text-btn" aria-label="Clear all history">Clear all</button>
+        </div>
+        <ul id="history-list" class="history-list" aria-live="polite">
+          <!-- Injected by JS -->
+          <li class="history-empty">No history yet.</li>
+        </ul>
+      </aside>
+
+      <!-- ---- Calculator ---- -->
+      <section class="calculator win-style" aria-label="Calculator">
+
+        <!-- Display Area -->
+        <div class="display-container">
+          <div id="display-expression" class="display-expression"></div>
+          <div id="display-main" class="display-main">0</div>
+          <div id="display-preview" class="display-preview"></div>
+        </div>
+
+        <!-- Memory Row -->
+        <div class="memory-row">
+          <button class="mem-btn disabled">MC</button>
+          <button class="mem-btn disabled">MR</button>
+          <button class="mem-btn">M+</button>
+          <button class="mem-btn">M-</button>
+          <button class="mem-btn">MS</button>
+          <button class="mem-btn disabled">M▾</button>
+        </div>
+
+        <!-- Button Grid (6 rows) -->
+        <div class="btn-grid-win" role="group">
+          <!-- Row 1 -->
+          <button class="calc-btn btn-util" id="btn-percent" data-action="percent">%</button>
+          <button class="calc-btn btn-util" id="btn-clear-entry" data-action="clear-entry">CE</button>
+          <button class="calc-btn btn-util" id="btn-clear" data-action="clear">C</button>
+          <button class="calc-btn btn-util" id="btn-backspace" data-action="backspace">⌫</button>
+
+          <!-- Row 2 -->
+          <button class="calc-btn btn-util" id="btn-reciprocal" data-action="reciprocal"><sup>1</sup>/<sub>x</sub></button>
+          <button class="calc-btn btn-util" id="btn-square" data-action="square">x²</button>
+          <button class="calc-btn btn-util" id="btn-sqrt" data-action="sqrt">²√x</button>
+          <button class="calc-btn btn-op" data-action="operator" data-value="÷">÷</button>
+
+          <!-- Row 3 -->
+          <button class="calc-btn btn-num" data-action="number" data-value="7">7</button>
+          <button class="calc-btn btn-num" data-action="number" data-value="8">8</button>
+          <button class="calc-btn btn-num" data-action="number" data-value="9">9</button>
+          <button class="calc-btn btn-op" data-action="operator" data-value="×">×</button>
+
+          <!-- Row 4 -->
+          <button class="calc-btn btn-num" data-action="number" data-value="4">4</button>
+          <button class="calc-btn btn-num" data-action="number" data-value="5">5</button>
+          <button class="calc-btn btn-num" data-action="number" data-value="6">6</button>
+          <button class="calc-btn btn-op" data-action="operator" data-value="−">−</button>
+
+          <!-- Row 5 -->
+          <button class="calc-btn btn-num" data-action="number" data-value="1">1</button>
+          <button class="calc-btn btn-num" data-action="number" data-value="2">2</button>
+          <button class="calc-btn btn-num" data-action="number" data-value="3">3</button>
+          <button class="calc-btn btn-op" data-action="operator" data-value="+">+</button>
+
+          <!-- Row 6 -->
+          <button class="calc-btn btn-num" id="btn-sign" data-action="sign">+/-</button>
+          <button class="calc-btn btn-num" data-action="number" data-value="0">0</button>
+          <button class="calc-btn btn-num" id="btn-decimal" data-action="decimal">.</button>
+          <button class="calc-btn btn-eq-blue" id="btn-equals" data-action="equals">=</button>
+        </div>
+        <!-- Keyboard hint -->
+        <p class="keyboard-hint" aria-label="Keyboard shortcut hint">⌨ Keyboard supported</p>
+      </section>
+    </div><!-- /.content-row -->
+
+  </main><!-- /.app-wrapper -->
+
+  <script src="script.js"></script>
+</body>
+</html>
